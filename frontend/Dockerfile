@@ -1,12 +1,12 @@
 # Étape 1 : Build du projet React
-FROM node:20-alpine AS builder
+FROM node:20 AS builder
 
 # Créer un dossier de travail
 WORKDIR /app
 
 # Copier les fichiers nécessaires
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 # Copier le reste du code
 COPY . .
